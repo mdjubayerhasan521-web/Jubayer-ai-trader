@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUBAYER AI TRADER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1220;color:#fff;
+ font-family:Arial,sans-serif;padding:18px
+}
+h1{color:#36d399;text-align:center;font-size:25px}
+.sub{text-align:center;color:#9ca3af}
+.card{
+ background:#172235;border:1px solid #29384d;
+ padding:16px;border-radius:12px;margin:14px 0
+}
+label{display:block;color:#aab8ca;margin:10px 0 6px}
+select,button{
+ width:100%;padding:13px;border-radius:8px;
+ border:0;font-size:16px
+}
+select{background:#26364d;color:white}
+button{background:#10b981;color:white;font-weight:bold;margin-top:15px}
+.signal{text-align:center;font-size:30px;font-weight:bold;color:#fbbf24}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#26364d;padding:13px;border-radius:8px;text-align:center}
+.value{font-size:22px;color:#36d399;margin-top:7px}
+small{color:#9ca3af}
+</style>
+</head>
+<body>
+
+<h1>JUBAYER AI TRADER</h1>
+<p class="sub">1 Minute Trading Analysis Dashboard</p>
+
+<div class="card">
+<label>Market</label>
+<select id="market">
+<option>Normal Market</option>
+<option>OTC Market</option>
+</select>
+
+<label>Currency Pair</label>
+<select id="pair">
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+<option>USD/JPY</option>
+<option>AUD/USD</option>
+<option>USD/CAD</option>
+</select>
+
+<label>Analysis Period</label>
+<select>
+<option>Last 30 Days</option>
+</select>
+
+<label>Timeframe</label>
+<select><option>1 Minute</option></select>
+
+<button onclick="analyze()">START ANALYSIS</button>
+</div>
+
+<div class="card">
+<h3>AI SIGNAL</h3>
+<div class="signal" id="signal">NO TRADE</div>
+<p style="text-align:center" id="message">
+Waiting for verified market data...
+</p>
+</div>
+
+<div class="card">
+<h3>CANDLE COUNTDOWN</h3>
+<div class="signal" id="timer">01:00</div>
+</div>
+
+<div class="card">
+<h3>TOP 5 SETUPS</h3>
+<div id="setups">Historical data not connected yet.</div>
+</div>
+
+<div class="card">
+<h3>PERFORMANCE REPORT</h3>
+<div class="stats">
+<div class="stat">Signals<div class="value">--</div></div>
+<div class="stat">Wins<div class="value">--</div></div>
+<div class="stat">Losses<div class="value">--</div></div>
+<div class="stat">Win Rate<div class="value">--</div></div>
+</div>
+</div>
+
+<p class="sub">
+Demo dashboard. No live signals until verified candle data is connected.
+</p>
+
+<script>
+function updateTimer(){
+ const now=Date.now();
+ const remaining=60-Math.floor((now/1000)%60);
+ document.getElementById("timer").textContent=
+ "00:"+String(remaining).padStart(2,"0");
+}
+setInterval(updateTimer,250);
+updateTimer();
+
+function analyze(){
+ document.getElementById("signal").textContent="NO TRADE";
+ document.getElementById("message").textContent=
+ "Waiting for real historical candle data. No unverified signal will be shown.";
+}
+</script>
+
+</body>
+</html>
